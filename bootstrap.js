@@ -31,7 +31,7 @@ async function startup({ id, version, resourceURI, rootURI = resourceURI.spec })
         await Zotero.uiReadyPromise;
     }
 
-    // Store rootURI for later use
+    // Load main script
     if (Services && Services.scriptloader) {
         Services.scriptloader.loadSubScript(rootURI + "content/synesis-export.js", globalThis);
     } else if (Zotero && Zotero.loadSubScript) {
@@ -41,6 +41,8 @@ async function startup({ id, version, resourceURI, rootURI = resourceURI.spec })
     }
 
     SynesisExport.init({ id, version, rootURI });
+
+    // Register preferences pane
     if (Zotero.PreferencePanes && typeof Zotero.PreferencePanes.register === "function") {
         try {
             SynesisExport.prefPaneID = await Zotero.PreferencePanes.register({
@@ -54,6 +56,7 @@ async function startup({ id, version, resourceURI, rootURI = resourceURI.spec })
             log("Failed to register preferences pane: " + e);
         }
     }
+
     SynesisExport.addToAllWindows();
 
     // Register window listener for new windows
@@ -104,7 +107,7 @@ function shutdown() {
         }
     }
     SynesisExport.removeFromAllWindows();
-    if (SynesisExport.windowListener && Services && Services.wm) {
+    if (SynesisExport && SynesisExport.windowListener && Services && Services.wm) {
         Services.wm.removeListener(SynesisExport.windowListener);
         SynesisExport.windowListener = null;
     }

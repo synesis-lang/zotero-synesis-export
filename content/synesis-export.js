@@ -214,6 +214,117 @@ SynesisExport = {
         Zotero.Prefs.set(this.PREF_BRANCH + this.PREF_CODE_FIELD, code, true);
     },
 
+    /**
+     * Register menus using Zotero.MenuManager (Zotero 8+).
+     * Handles all windows automatically and cleans up on plugin disable.
+     */
+    registerMenus: function(pluginID) {
+        this._registeredMenuIDs = [];
+
+        // Item context menu
+        try {
+            let menuID = Zotero.MenuManager.registerMenu({
+                menuID: "synesis-export-item",
+                pluginID,
+                target: "main/library/item",
+                menus: [
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-export-single",
+                        onShowing: (event, context) => {
+                            context.setVisible(context.items && context.items.length === 1);
+                        },
+                        onCommand: (event, context) => {
+                            this.exportSingleItem(context.window);
+                        }
+                    },
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-export-selected",
+                        onCommand: (event, context) => {
+                            this.exportSelectedItems(context.window);
+                        }
+                    }
+                ]
+            });
+            this._registeredMenuIDs.push(menuID);
+        } catch (e) {
+            this.log("Failed to register item context menu: " + e);
+        }
+
+        // Collection context menu
+        try {
+            let menuID = Zotero.MenuManager.registerMenu({
+                menuID: "synesis-export-collection",
+                pluginID,
+                target: "main/library/collection",
+                menus: [
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-export-collection",
+                        onCommand: (event, context) => {
+                            this.exportSelectedCollection(context.window);
+                        }
+                    }
+                ]
+            });
+            this._registeredMenuIDs.push(menuID);
+        } catch (e) {
+            this.log("Failed to register collection context menu: " + e);
+        }
+
+        // Tools menu
+        try {
+            let menuID = Zotero.MenuManager.registerMenu({
+                menuID: "synesis-export-tools",
+                pluginID,
+                target: "main/menubar/tools",
+                menus: [
+                    { menuType: "menuseparator" },
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-export-collection-tools",
+                        onCommand: (event, context) => {
+                            this.exportSelectedCollection(context.window);
+                        }
+                    },
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-export-all",
+                        onCommand: (event, context) => {
+                            this.exportAllAnnotations(context.window);
+                        }
+                    },
+                    {
+                        menuType: "menuitem",
+                        l10nID: "synesis-export-prefs",
+                        onCommand: (event, context) => {
+                            this.openPreferencesDialog(context.window);
+                        }
+                    }
+                ]
+            });
+            this._registeredMenuIDs.push(menuID);
+        } catch (e) {
+            this.log("Failed to register tools menu: " + e);
+        }
+
+        this.log("Registered menus via MenuManager");
+    },
+
+    unregisterMenus: function() {
+        if (!this._registeredMenuIDs) return;
+        for (let menuID of this._registeredMenuIDs) {
+            try {
+                Zotero.MenuManager.unregisterMenu(menuID);
+            } catch (e) {
+                this.log("Failed to unregister menu: " + e);
+            }
+        }
+        this._registeredMenuIDs = [];
+        this.log("Unregistered menus");
+    },
+
     addToAllWindows: function() {
         var windows = Zotero.getMainWindows();
         for (let win of windows) {

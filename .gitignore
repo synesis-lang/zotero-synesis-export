@@ -1,6 +1,13 @@
 # Build output
 *.xpi
 
+# Credentials — NEVER commit
+.env
+*.env
+!.env.example
+*.key
+*_api_token.txt
+
 # IDE and editor files
 .vscode/
 .idea/
@@ -8,17 +15,23 @@
 *.swo
 *~
 
-# Claude Code settings
+# Tool indexes
 .claude/
+.gitnexus
 
 # OS files
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Temporary files
 *.tmp
 *.bak
-.gitnexus
-.claude
+*.log
+
+# Node (if build tooling added)
+node_modules/
+
+# Local docs
 AGENTS.md
 CLAUDE.md

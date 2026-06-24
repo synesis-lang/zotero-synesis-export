@@ -1,0 +1,19 @@
+# Synesis Export - Menu labels for Zotero MenuManager (Zotero 8+)
+
+synesis-export-export-single =
+    .label = Export This Item to Synesis…
+
+synesis-export-export-selected =
+    .label = Export Selected Items to Synesis…
+
+synesis-export-export-collection =
+    .label = Export This Collection to Synesis…
+
+synesis-export-export-all =
+    .label = Export All Annotations to Synesis…
+
+synesis-export-export-collection-tools =
+    .label = Export Selected Collection to Synesis…
+
+synesis-export-prefs =
+    .label = Synesis Export Preferences…
