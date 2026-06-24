@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Synesis: A DSL compiler for knowledge engineering"
+title: "zotero-synesis-export: Zotero plugin for Synesis annotation export"
 abstract: >
   zotero-synesis-export is a Zotero 7 plugin that exports PDF annotations and
   bibliographic metadata from Zotero libraries into Synesis .syn annotation files,
