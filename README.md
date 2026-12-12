@@ -1,6 +1,15 @@
-# Synesis Export Plugin for Zotero 7
+# Synesis for Zotero
 
-Export PDF annotations from Zotero to Synesis format for qualitative research analysis.
+**Documentary evidence into Synesis: a Zotero 7 plugin.**
+
+[Synesis](https://synesis-lang.org) is an open declarative language for knowledge produced by people or by AI: you declare your project's rules, and the compiler checks every representation against them and produces traceable structures for analysis, graphs and AI applications.
+
+This plugin is where the sources come in. It exports the highlights and notes you made on PDFs in
+Zotero as Synesis annotations (`.syn`), identified by the item's citation key and with your tags
+as codes, so that the excerpts
+you selected can be coded (by you, by [synesis-coder](https://github.com/synesis-lang/synesis-coder)
+or by the [assistant](https://github.com/synesis-lang/synesis-skill)) and checked by the compiler
+without losing the link to the document.
 
 ## Features
 
@@ -94,6 +103,23 @@ Note: Field names (QUOTATION, MEMO, CODE) can be customized via preferences.
 ## Compatibility
 
 This plugin is designed for Zotero 7 only. It uses the new bootstrapped plugin architecture.
+
+## Synesis ecosystem
+
+| Module | Role | Repository |
+|---|---|---|
+| Compiler | Validates a project against its template and exports the knowledge | [synesis](https://github.com/synesis-lang/synesis) |
+| Coder | Method-guided AI extraction; agents drive it over MCP | [synesis-coder](https://github.com/synesis-lang/synesis-coder) |
+| Skill | The assistant: teaches the language and runs a project with you, in Claude or OpenCode | [synesis-skill](https://github.com/synesis-lang/synesis-skill) |
+| Graph | Materializes the knowledge in graph databases for queries, metrics and AI agents | [synesis-graph](https://github.com/synesis-lang/synesis-graph) |
+| Explorer | VS Code extension: editing, validation, conceptual navigation, relation views | [synesis-vscode](https://github.com/synesis-lang/synesis-vscode) |
+| LSP | Language server: the compiler's diagnostics in any editor | [synesis-lsp](https://github.com/synesis-lang/synesis-lsp) |
+| Help | Offline language reference for people and agents | [synesis-help](https://github.com/synesis-lang/synesis-help) |
+| **Zotero** ← you are here | Sources, highlights and notes enter the project | [zotero-synesis-export](https://github.com/synesis-lang/zotero-synesis-export) |
+
+Website: [synesis-lang.org](https://synesis-lang.org) · Documentation: [English](https://synesis-lang.org/en/) · [Português](https://synesis-lang.org/pt/) · Examples: [case-studies](https://github.com/synesis-lang/case-studies)
+
+---
 
 ## License
 
